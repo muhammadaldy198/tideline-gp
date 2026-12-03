@@ -1,0 +1,10 @@
+/* Stage layout: the canvas is the whole game; touch pads only on coarse pointers. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #07182b; overflow: hidden; }
+#stage { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(120% 120% at 50% 0%, #123a5c 0%, #07182b 62%); }
+#game-canvas { width: min(100vw, calc(100vh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; display: block; box-shadow: 0 24px 80px rgba(0, 0, 0, .55); }
+#touch-controls { display: none; }
+@media (pointer: coarse) {
+  #touch-controls { position: absolute; inset: auto 12px 12px 12px; display: flex; gap: 10px; justify-content: space-between; pointer-events: none; }
+  #touch-controls button { pointer-events: auto; min-width: 64px; height: 56px; border: 1px solid rgba(255,255,255,.35); border-radius: 14px; background: rgba(6,24,42,.55); color: #fff; font: 700 13px system-ui, sans-serif; }
+}
